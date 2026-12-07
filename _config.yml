@@ -1,0 +1,12 @@
+title: subway
+description: 毎朝6時に、Redditから面白そうな話題を拾って日本語でまとめる、どらちゃんの拾い読み。
+url: "https://ryota-murakami.github.io"
+baseurl: "/subway"
+lang: ja
+timezone: Asia/Tokyo
+permalink: /:year/:month/:day/
+markdown: kramdown
+exclude:
+  - README.md
+  - scripts
+  - drafts

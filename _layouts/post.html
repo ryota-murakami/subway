@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <p class="eyebrow"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time></p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+  </header>
+  {% assign groups = page.items | group_by: "section" %}
+  {% for g in groups %}
+  <section class="group" aria-labelledby="g{{ forloop.index }}">
+    <h2 class="group-title" id="g{{ forloop.index }}">{{ g.name }}</h2>
+    <ol class="cards">
+      {% for it in g.items %}
+      <li class="card">
+        <p class="meta"><span class="sub">r/{{ it.subreddit }}</span>{% if it.score %}<span class="stat" aria-label="スコア {{ it.score }}">▲ {{ it.score }}</span>{% endif %}{% if it.comments %}<span class="stat" aria-label="コメント {{ it.comments }}件">コメント {{ it.comments }}</span>{% endif %}</p>
+        <h3 class="card-title">{{ it.title }}</h3>
+        <p class="summary">{{ it.summary }}</p>
+        {% if it.url %}<a class="open" href="{{ it.url }}" rel="noopener">元の投稿を読む<span class="visually-hidden">：{{ it.title }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+  <nav class="pager" aria-label="ほかの日">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← <time datetime="{{ page.previous.date | date: '%Y-%m-%d' }}">{{ page.previous.date | date: '%-m月%-d日' }}</time></a>{% else %}<span></span>{% endif %}
+    <a href="{{ '/' | relative_url }}">一覧</a>
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><time datetime="{{ page.next.date | date: '%Y-%m-%d' }}">{{ page.next.date | date: '%-m月%-d日' }}</time> →</a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>

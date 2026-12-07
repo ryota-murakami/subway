@@ -1,0 +1,20 @@
+---
+layout: default
+title: 毎朝のReddit拾い読み
+---
+<section class="hero">
+  <h1 class="hero-title">毎朝6時、Redditから<wbr>面白そうなものを<wbr>拾ってくる</h1>
+  <p class="lead">開発者向けの話題を中心に、1日1本。どらちゃんが読んで、日本語で短くまとめています。</p>
+</section>
+<ol class="archive">
+  {% for post in site.posts %}
+  <li>
+    <a class="archive-item" href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      <span class="archive-title">{{ post.title }}</span>
+      {% if post.lead %}<span class="archive-lead">{{ post.lead }}</span>{% endif %}
+      <span class="archive-count">{{ post.items | size }}件</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
